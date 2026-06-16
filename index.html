@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <title>Network Exam Trainer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cisco IOS</p>
+          <h1>Network Exam Trainer</h1>
+        </div>
+        <div class="top-actions">
+          <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span id="themeLabel">Светлая</span>
+          </button>
+          <div class="score" aria-label="Статистика тренировки">
+            <span><strong id="correctCount">0</strong> верно</span>
+            <span><strong id="totalCount">0</strong> всего</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Разделы">
+        <button class="tab is-active" id="trainerTab" type="button" data-tab="trainer">Тренажер команд</button>
+        <button class="tab" id="configsTab" type="button" data-tab="configs">Настройка Cisco</button>
+        <button class="tab" id="libraryTab" type="button" data-tab="library">Справочник</button>
+      </nav>
+
+      <section class="panel is-active" id="trainer" aria-labelledby="trainerTab">
+        <div class="trainer-grid">
+          <aside class="side-panel">
+            <label class="field">
+              <span>Тема</span>
+              <select id="categorySelect"></select>
+            </label>
+            <label class="field">
+              <span>Режим</span>
+              <select id="modeSelect">
+                <option value="description">Вспомнить команду</option>
+                <option value="command">Объяснить команду</option>
+              </select>
+            </label>
+            <button class="ghost-button" type="button" id="shuffleButton">Перемешать</button>
+          </aside>
+
+          <article class="trainer-card">
+            <div class="card-meta">
+              <span id="questionCategory">Базовая диагностика</span>
+              <span id="questionIndex">1 / 1</span>
+            </div>
+            <h2 id="questionText">Загрузка...</h2>
+            <form class="answer-form" id="answerForm">
+              <textarea id="answerInput" rows="4" spellcheck="false" autocomplete="off"></textarea>
+              <div class="actions">
+                <button class="primary-button" type="submit">Проверить</button>
+                <button class="ghost-button" type="button" id="hintButton">Подсказка</button>
+                <button class="ghost-button" type="button" id="answerButton">Ответ</button>
+                <button class="icon-button" type="button" id="nextButton" aria-label="Следующий вопрос">›</button>
+              </div>
+            </form>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="configs" aria-labelledby="configsTab">
+        <div class="config-layout">
+          <div class="config-list" id="configList"></div>
+          <article class="config-detail">
+            <div class="card-meta">
+              <span id="configCategory">Маршрутизация</span>
+              <button class="copy-button" type="button" id="copyConfig">Копировать</button>
+            </div>
+            <h2 id="configTitle">Static Route</h2>
+            <pre><code id="configCode"></code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="library" aria-labelledby="libraryTab">
+        <div class="library-toolbar">
+          <label class="field">
+            <span>Поиск</span>
+            <input id="searchInput" type="search" placeholder="show ip route, NAT, BGP..." />
+          </label>
+        </div>
+        <div class="command-list" id="commandList"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
